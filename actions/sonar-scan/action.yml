@@ -29,7 +29,7 @@ runs:
         GITHUB_ACTOR: ${{ github.actor }}
         SONAR_TOKEN: ${{ inputs.sonar-token }}
       run: |
-        if [ "${GITHUB_ACTOR}" = "dependabot[bot]" ]; then
+        if [ "${GITHUB_ACTOR}" = "dependabot[bot]" ] && [ -z "${SONAR_TOKEN}" ]; then
           echo "enabled=false" >> "$GITHUB_OUTPUT"
           MESSAGE="Sonar scan skipped for Dependabot PR due to limited access to secrets."
           echo "$MESSAGE" >> "$GITHUB_STEP_SUMMARY"
