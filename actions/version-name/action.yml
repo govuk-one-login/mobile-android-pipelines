@@ -6,8 +6,11 @@ inputs:
     description: 'Version code'
     required: true
   version-name:
-    description: 'Version name'
+    description: 'The base version name in the format x.y.z e.g. 1.2.3'
     required: true
+  pre-release:
+    description: 'The pre-release version identifier (e.g. alpha, beta, rc)'
+    required: false
 
 outputs:
   version-name:
@@ -20,7 +23,13 @@ runs:
       id: version-name
       shell: bash
       run: |
-        echo "version-name=${INPUT_VERSION_CODE}-${INPUT_VERSION_NAME}" >> $GITHUB_OUTPUT
+        GIT_HASH=$(git rev-parse --short HEAD)
+        PRE_RELEASE="${INPUT_PRE_RELEASE:+-"$INPUT_PRE_RELEASE"}"
+        BUILD_METADATA="+build.${INPUT_VERSION_CODE}.sha.${GIT_HASH}"
+        VERSION_NAME="${INPUT_VERSION_NAME}${PRE_RELEASE}${BUILD_METADATA}"
+
+        echo "version-name=${VERSION_NAME}" >> $GITHUB_OUTPUT
       env:
         INPUT_VERSION_CODE: ${{ inputs.version-code }}
         INPUT_VERSION_NAME: ${{ inputs.version-name }}
+        INPUT_PRE_RELEASE: ${{ inputs.pre-release }}
