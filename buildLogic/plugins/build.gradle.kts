@@ -31,6 +31,7 @@ dependencies {
         libs.kotlin.gradle.plugin,
         libs.ktlint.gradle,
         libs.sonarqube.gradle,
+        libs.bundles.kotlin.bcv,
     ).forEach { dependency ->
         implementation(dependency)
     }

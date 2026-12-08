@@ -7,6 +7,10 @@ android {
     namespace = "uk.gov.pipelines.testlibrary.androidmodule"
 }
 
+gds {
+    abiValidation = true
+}
+
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.foundation)

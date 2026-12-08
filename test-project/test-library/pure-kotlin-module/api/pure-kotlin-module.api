@@ -1,0 +1,4 @@
+public final class uk/gov/publishing/testlibrary/purekotlinmodule/HelloWorld {
+	public fun <init> ()V
+}
+
