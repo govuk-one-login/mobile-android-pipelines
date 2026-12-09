@@ -42,6 +42,27 @@ jobs:
           artifact-name: test-project-unit-test-coverage
           if-no-files-found: error
 
+  validate-binary-compatibility:
+    name: Validate binary compatibility of Kotlin library ABIs
+    runs-on: ubuntu-latest
+    steps:
+
+      - name: 'Checkout codebase'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Clean runner
+        uses: ./actions/clean-runner-fast
+
+      - name: Setup runner
+        uses: ./actions/common-prerequisites
+
+      - name: Validate binary compatibility
+        uses: ./actions/validate-binary-compatibility
+        with:
+          working-directory: ./test-project
+
   instrumentation-test:
     name: Instrumentation test
     runs-on: ubuntu-latest
