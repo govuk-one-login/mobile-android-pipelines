@@ -5,4 +5,7 @@ plugins {
         id(it)
     }
 }
- 
+
+gds {
+    abiValidation = true
+}

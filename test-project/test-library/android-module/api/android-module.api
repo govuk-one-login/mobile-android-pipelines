@@ -1,0 +1,8 @@
+public final class uk/gov/pipelines/testlibrary/androidmodule/AddKt {
+	public static final fun add (II)I
+}
+
+public final class uk/gov/pipelines/testlibrary/androidmodule/ComposablesKt {
+	public static final fun HelloWorld (Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;II)V
+}
+

@@ -6,6 +6,7 @@
 android-gradle = "9.3.1" # https://developer.android.com/studio/releases/gradle-plugin
 android-security-lint = "1.0.4" # https://github.com/google/android-security-lints
 buildconfig-gradle = "6.0.10" # https://github.com/gmazzo/gradle-buildconfig-plugin/releases
+binary-compatibility-validator = "0.18.2" # https://github.com/Kotlin/binary-compatibility-validator/releases
 detekt = "1.23.8" # https://github.com/detekt/detekt/releases
 hamcrest = "3.0"
 jacoco-tool = "0.8.14" # https://github.com/jacoco/jacoco/releases
@@ -13,6 +14,7 @@ junit = "6.1.2" # https://github.com/junit-team/junit5/releases
 ktlint-gradle = "14.2.0" # https://github.com/JLLeitschuh/ktlint-gradle/releases
 ktlint-cli = "1.8.0" # https://github.com/pinterest/ktlint/releases
 kotlin-general = "2.4.21" # https://kotlinlang.org/docs/releases.html#release-details
+ow2-asm = "9.11.1" # https://asm.ow2.io/versions.html
 sonarqube-gradle = "7.5.0.8588" # https://github.com/SonarSource/sonar-scanner-gradle/releases
 
 # Transitive security patches for the build/plugin classpath (via AGP, Kotlin Gradle plugin,
@@ -24,6 +26,10 @@ logback = "1.5.34" # GHSA-jhq6-gfmj-v8fx
 [libraries]
 
 android-build-tool = { group = "com.android.tools.build", name = "gradle", version.ref = "android-gradle" }
+kotlin-bcv = { module = "org.jetbrains.kotlinx:binary-compatibility-validator", version.ref = "binary-compatibility-validator" }
+asm-core = { module = "org.ow2.asm:asm", version.ref = "ow2-asm" }
+asm-tree = { module = "org.ow2.asm:asm-tree", version.ref = "ow2-asm" }
+kotlin-metadata-jvm = { module = "org.jetbrains.kotlin:kotlin-metadata-jvm", version.ref = "kotlin-general" }
 detekt-gradle = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version.ref = "detekt" }
 kotlin-gradle-plugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin-general" }
 ktlint-gradle = { group = "org.jlleitschuh.gradle", name = "ktlint-gradle", version.ref = "ktlint-gradle" }
@@ -52,6 +58,14 @@ ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint-gradle" }
 sonarqube = { id = "org.sonarqube", version.ref = "sonarqube-gradle" }
 
 [bundles]
+
+# Needed as a workaround for https://github.com/Kotlin/binary-compatibility-validator/issues/312
+kotlin-bcv = [
+  "kotlin-bcv",
+  "asm-core",
+  "asm-tree",
+  "kotlin-metadata-jvm",
+]
 
 # bouncycastle modules flagged by Dependabot, constrained as a group so the modules stay
 # version-aligned (mixing bcprov with older bcutil/bcpkix causes a runtime error).
