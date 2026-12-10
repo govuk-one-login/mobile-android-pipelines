@@ -50,6 +50,9 @@ runs:
 
     - name: Clean up runner before running checks
       uses: ./mobile-android-pipelines/actions/clean-runner-fast
+
+    - name: Validate binary compatibility for library ABIs
+      uses: ./mobile-android-pipelines/actions/validate-binary-compatibility
     
     - name: Run gradle testing suite
       uses: ./mobile-android-pipelines/actions/run-testing-suite
