@@ -16,8 +16,14 @@ plugins.withId("org.jetbrains.kotlin.jvm") {
     }
 }
 
-// Android library modules need a workaround for
-// https://github.com/Kotlin/binary-compatibility-validator/issues/312
+// Kotlin's ABI validation doesn't yet support Android library projects
+// (https://youtrack.jetbrains.com/issue/KT-78025).
+//
+// And since Android Gradle Plugin 9.0 the Kotlin Binary Compatibility
+// Validator plugin (BCV) doesn't register tasks
+// (https://github.com/Kotlin/binary-compatibility-validator/issues/312).
+//
+// So for the time being, we need to configure BCV tasks manually:
 plugins.withId("com.android.library") {
     val apiFileName = "${project.name}.api"
 
