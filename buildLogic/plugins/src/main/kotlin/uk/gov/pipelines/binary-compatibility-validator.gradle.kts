@@ -60,13 +60,13 @@ plugins.withId("com.android.library") {
 
 listOf("checkKotlinAbi", "updateKotlinAbi").forEach { taskName ->
     tasks.named(taskName) {
-        doFirst {
+        onlyIf {
             if (!gds.abiValidation) {
                 logger.lifecycle(
                     "Kotlin ABI validation is off for '$path'. Enable it with `gds { abiValidation = true }`.",
                 )
-                throw StopExecutionException()
             }
+            gds.abiValidation
         }
     }
 }
