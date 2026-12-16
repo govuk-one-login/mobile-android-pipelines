@@ -15,6 +15,7 @@ listOf(
     "uk.gov.pipelines.sonarqube-module-config",
     "uk.gov.publishing.config",
     "uk.gov.pipelines.android-security-lint-config",
+    "uk.gov.pipelines.binary-compatibility-validator",
 ).forEach {
     project.plugins.apply(it)
 }

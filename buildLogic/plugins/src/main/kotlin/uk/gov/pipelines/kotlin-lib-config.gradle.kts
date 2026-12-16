@@ -7,6 +7,7 @@ listOf(
     "java-test-fixtures",
     "org.jetbrains.kotlin.jvm",
     "uk.gov.publishing.config",
+    "uk.gov.pipelines.binary-compatibility-validator",
 ).forEach {
     project.plugins.apply(it)
 }
