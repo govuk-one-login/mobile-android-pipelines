@@ -1,0 +1,34 @@
+---
+name: 'Validate binary compatibility'
+description: '
+  Run binary compatibility validator for Kotlin library ABIs.
+
+  Libraries must opt-in for this check using gds.abiValidation = true.
+
+  See https://kotlinlang.org/docs/gradle-binary-compatibility-validation.html
+  '
+inputs:
+  github-packages-user:
+    description: 'GitHub username for accessing the GitHub packages Maven repo'
+    required: false
+  github-packages-token:
+    description: 'GitHub token for accessing the GitHub packages Maven repo'
+    required: false
+  working-directory:
+    description: 'The working directory for steps in this action'
+    required: false
+    default: '.'
+
+runs:
+  using: "composite"
+  steps:
+    - name: Validate binary compatibility
+      run: |
+        ./gradlew checkKotlinAbi \
+        -Pgpr.user="$GITHUB_PACKAGES_USER" \
+        -Pgpr.token="$GITHUB_PACKAGES_TOKEN"
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        GITHUB_PACKAGES_USER: ${{ inputs.github-packages-user }}
+        GITHUB_PACKAGES_TOKEN: ${{ inputs.github-packages-token }}
