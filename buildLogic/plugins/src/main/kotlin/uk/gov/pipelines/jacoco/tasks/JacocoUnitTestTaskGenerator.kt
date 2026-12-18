@@ -1,5 +1,6 @@
 package uk.gov.pipelines.jacoco.tasks
 
+import com.android.build.gradle.tasks.factory.AndroidUnitTest
 import org.gradle.api.Project
 import uk.gov.pipelines.Filters
 import uk.gov.pipelines.extensions.StringExtensions.capitaliseFirstCharacter
