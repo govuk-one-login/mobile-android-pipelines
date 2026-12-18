@@ -49,7 +49,7 @@ class JacocoUnitTestTaskGenerator(
         super.generate()
         project.tasks.matching { it.name == androidCoverageTaskName }.configureEach {
             onlyIf("unit test execution data exists") {
-                project.tasks.named(testTaskName, AndroidUnitTest::class).get()
+                project.tasks.named(testTaskName, AndroidUnitTest::class.java).get()
                     .jacocoCoverageOutputFile.get().asFile.exists()
             }
         }
