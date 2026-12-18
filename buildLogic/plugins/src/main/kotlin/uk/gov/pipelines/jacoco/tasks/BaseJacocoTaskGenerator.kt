@@ -33,6 +33,12 @@ abstract class BaseJacocoTaskGenerator(
     protected val capitalisedVariantName: String = variant.capitaliseFirstCharacter()
 
     /**
+     * dependencies is the list of task names which *should* have execution data
+     */
+    protected open val dependencies: List<String>
+        get() = listOf(testTaskName, androidCoverageTaskName)
+
+    /**
      * The name of the Android System Development Kit (SDK)'s implementation of Jacoco test
      * reporting. The custom Jacoco reporting tasks aim to replace it's direct usage.
      */
@@ -65,7 +71,7 @@ abstract class BaseJacocoTaskGenerator(
     override fun generate() {
         configuration.generateCustomJacocoReport(
             excludes = excludes,
-            dependencies = listOf(testTaskName, androidCoverageTaskName),
+            dependencies = dependencies,
             description = description,
             reportOutputDir = reportsBaseDirectory,
         )
