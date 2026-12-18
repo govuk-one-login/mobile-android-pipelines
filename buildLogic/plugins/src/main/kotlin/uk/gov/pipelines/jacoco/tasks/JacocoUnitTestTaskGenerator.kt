@@ -1,5 +1,6 @@
 package uk.gov.pipelines.jacoco.tasks
 
+import com.android.build.gradle.tasks.factory.AndroidUnitTest
 import org.gradle.api.Project
 import uk.gov.pipelines.Filters
 import uk.gov.pipelines.extensions.StringExtensions.capitaliseFirstCharacter
@@ -41,4 +42,22 @@ class JacocoUnitTestTaskGenerator(
     override val reportsBaseDirectory: String get() = "$reportsDirectoryPrefix/unit"
     override val testTaskName: String get() = "test${capitalisedVariantName}UnitTest"
     override val excludes: List<String> = Filters.androidUnitTests
+    override val dependencies: List<String> get() = listOf(testTaskName)
+
+    override fun generate() {
+        super.generate()
+        project.tasks.matching { it.name == androidCoverageTaskName }.configureEach {
+            onlyIf("unit test execution data exists") {
+                project.tasks
+                    .named(
+                        testTaskName,
+                        AndroidUnitTest::class.java,
+                    ).get()
+                    .jacocoCoverageOutputFile
+                    .get()
+                    .asFile
+                    .exists()
+            }
+        }
+    }
 }
