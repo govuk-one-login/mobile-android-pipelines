@@ -13,7 +13,7 @@ junit = "6.1.2" # https://github.com/junit-team/junit5/releases
 ktlint-gradle = "14.2.0" # https://github.com/JLLeitschuh/ktlint-gradle/releases
 ktlint-cli = "1.8.0" # https://github.com/pinterest/ktlint/releases
 kotlin-general = "2.4.21" # https://kotlinlang.org/docs/releases.html#release-details
-sonarqube-gradle = "7.5.0.8588" # https://github.com/SonarSource/sonar-scanner-gradle/releases
+sonarqube-gradle = "7.6.0.18749" # https://github.com/SonarSource/sonar-scanner-gradle/releases
 
 # Transitive security patches for the build/plugin classpath (via AGP, Kotlin Gradle plugin,
 # sonarqube). Not shipped in any app; constrained to patched versions to clear Dependabot CVEs.
