@@ -35,7 +35,7 @@ abstract class BaseJacocoTaskGenerator(
     /**
      * dependencies is the list of task names which *should* have execution data
      */
-    protected open val dependencies: List<String> get() = listOf(testTaskName, androidCoverageTaskName)
+    open val dependencies: List<String> get() = listOf(testTaskName, androidCoverageTaskName)
 
     /**
      * The name of the Android System Development Kit (SDK)'s implementation of Jacoco test
