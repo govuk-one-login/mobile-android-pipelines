@@ -1,13 +1,12 @@
 package uk.gov.pipelines.jacoco.tasks
 
-import org.gradle.api.tasks.testing.Test as GradleTest
 import org.gradle.testfixtures.ProjectBuilder
 import org.hamcrest.MatcherAssert.assertThat
 import org.hamcrest.Matchers.equalTo
 import org.junit.jupiter.api.Test
+import org.gradle.api.tasks.testing.Test as GradleTest
 
 class JacocoCommonConfigPluginTest {
-
     @Test
     fun `test tasks do not fail when no tests are discovered`() {
         val project = ProjectBuilder.builder().build()

@@ -6,8 +6,8 @@ import org.hamcrest.Matchers.equalTo
 import org.hamcrest.Matchers.hasItem
 import org.hamcrest.Matchers.hasSize
 import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.assertNotNull
 import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertNotNull
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.Arguments.arguments
 import org.junit.jupiter.params.provider.FieldSource
@@ -50,7 +50,6 @@ class JacocoTaskGeneratorTest {
 
     @Test
     fun `unit test report depends only on the unit test task, not AGP's coverage report`() {
-
         val generator = JacocoUnitTestTaskGenerator(project, fetcher, variant = "debug")
 
         assertThat(generator.dependencies, equalTo(listOf("testDebugUnitTest")))
@@ -58,7 +57,6 @@ class JacocoTaskGeneratorTest {
 
     @Test
     fun `connected test report still depends on AGP's coverage report`() {
-
         val generator = JacocoConnectedTestTaskGenerator(project, fetcher, variant = "debug")
 
         assertThat(generator.dependencies, hasSize(2))

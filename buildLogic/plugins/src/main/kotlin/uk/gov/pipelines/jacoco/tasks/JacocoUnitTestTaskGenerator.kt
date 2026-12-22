@@ -46,8 +46,10 @@ class JacocoUnitTestTaskGenerator(
 
     override fun generate() {
         super.generate()
-        val coverageFile = project.tasks.named(testTaskName, AndroidUnitTest::class.java)
-            .flatMap { it.jacocoCoverageOutputFile }
+        val coverageFile =
+            project.tasks
+                .named(testTaskName, AndroidUnitTest::class.java)
+                .flatMap { it.jacocoCoverageOutputFile }
 
         project.tasks.matching { it.name == androidCoverageTaskName }.configureEach {
             onlyIf("unit test execution data exists") { coverageFile.get().asFile.exists() }

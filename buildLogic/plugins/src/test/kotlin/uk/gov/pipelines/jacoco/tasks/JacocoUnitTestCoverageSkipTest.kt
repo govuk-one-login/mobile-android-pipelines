@@ -16,7 +16,6 @@ import java.io.File
  * They run a real Android build, so they need an Android SDK and are skipped without one.
  */
 class JacocoUnitTestCoverageSkipTest {
-
     @TempDir
     lateinit var projectDir: File
 
@@ -27,7 +26,8 @@ class JacocoUnitTestCoverageSkipTest {
     fun setUp() {
         assumeTrue(androidSdk != null, "Android SDK not available; skipping functional test")
 
-        projectDir.resolve("local.properties")
+        projectDir
+            .resolve("local.properties")
             .writeText("sdk.dir=${androidSdk!!.replace("\\", "\\\\")}")
 
         projectDir.resolve("settings.gradle.kts").writeText(
@@ -88,11 +88,12 @@ class JacocoUnitTestCoverageSkipTest {
     }
 
     private fun writeBuildFile(withTests: Boolean) {
-        val testDeps = if (withTests) {
-            """dependencies { testImplementation("junit:junit:4.13.2") }"""
-        } else {
-            ""
-        }
+        val testDeps =
+            if (withTests) {
+                """dependencies { testImplementation("junit:junit:4.13.2") }"""
+            } else {
+                ""
+            }
         projectDir.resolve("build.gradle.kts").writeText(
             """
             plugins {
@@ -110,7 +111,8 @@ class JacocoUnitTestCoverageSkipTest {
     }
 
     private fun run(vararg tasks: String): BuildResult =
-        GradleRunner.create()
+        GradleRunner
+            .create()
             .withProjectDir(projectDir)
             .withPluginClasspath()
             .withArguments(*tasks, "--configuration-cache", "--stacktrace")
