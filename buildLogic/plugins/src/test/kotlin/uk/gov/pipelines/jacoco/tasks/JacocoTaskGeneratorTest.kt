@@ -1,6 +1,11 @@
 package uk.gov.pipelines.jacoco.tasks
 
 import org.gradle.testfixtures.ProjectBuilder
+import org.hamcrest.MatcherAssert.assertThat
+import org.hamcrest.Matchers.equalTo
+import org.hamcrest.Matchers.hasItem
+import org.hamcrest.Matchers.hasSize
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertNotNull
 import org.junit.jupiter.params.ParameterizedTest
@@ -41,6 +46,22 @@ class JacocoTaskGeneratorTest {
                 classDirectoriesFetcher = fetcher,
             ),
         )
+    }
+
+    @Test
+    fun `unit test report depends only on the unit test task, not AGP's coverage report`() {
+        val generator = JacocoUnitTestTaskGenerator(project, fetcher, variant = "debug")
+
+        assertThat(generator.dependencies, equalTo(listOf("testDebugUnitTest")))
+    }
+
+    @Test
+    fun `connected test report still depends on AGP's coverage report`() {
+        val generator = JacocoConnectedTestTaskGenerator(project, fetcher, variant = "debug")
+
+        assertThat(generator.dependencies, hasSize(2))
+        assertThat(generator.dependencies, hasItem(generator.testTaskName))
+        assertTrue(generator.dependencies.any { it.endsWith("CoverageReport") })
     }
 
     companion object {
