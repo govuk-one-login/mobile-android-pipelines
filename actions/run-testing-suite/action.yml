@@ -18,11 +18,19 @@ inputs:
     description: 'The working directory for steps in this action'
     required: false
     default: '.'
+  android:
+    description: |
+      Set to true for Android projects and false for pure Kotlin
+      projects. Pure Kotlin projects skip instrumentation tests and
+      run unit tests with the Gradle test task.
+    required: false
+    default: 'true'
 
 runs:
   using: "composite"
   steps:
     - name: Run instrumentation tests
+      if: ${{ inputs.android != 'false' }}
       run: ${PIPELINES_DIRECTORY}/scripts/runInstrumentationTests.sh
       env:
         PIPELINES_DIRECTORY: ${{ inputs.pipelines-directory }}
@@ -39,9 +47,16 @@ runs:
       shell: bash
       working-directory: ${{ inputs.working-directory }}
 
-    - name: Run unit tests
+    - name: Run Android unit tests
+      if: ${{ inputs.android != 'false' }}
       run: ${PIPELINES_DIRECTORY}/scripts/runUnitTests.sh
       env:
         PIPELINES_DIRECTORY: ${{ inputs.pipelines-directory }}
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
+
+    - name: Run Kotlin unit tests
+      if: ${{ inputs.android == 'false' }}
+      run: ./gradlew test --continue --stacktrace
       shell: bash
       working-directory: ${{ inputs.working-directory }}

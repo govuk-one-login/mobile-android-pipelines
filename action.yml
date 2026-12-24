@@ -17,6 +17,10 @@ inputs:
     description: 'Allowing for gradle cache on the runner'
     required: false
     default: 'false'
+  PROJECT_TYPE:
+    description: 'android | kotlin'
+    required: false
+    default: 'android'
   ACCEPT_ANDROID_LICENCES:
     description: 'Accept Android SDK licences. This may be needed if you need to use Google ATDs.'
     required: false
@@ -57,6 +61,7 @@ runs:
       uses: ./mobile-android-pipelines/actions/lint
       with:
         working-directory: ${{ inputs.WORKING_DIRECTORY }}
+        android-lint: ${{ inputs.PROJECT_TYPE == 'android' }}
 
     - name: Clean up runner before running checks
       uses: ./mobile-android-pipelines/actions/clean-runner-fast
@@ -66,6 +71,7 @@ runs:
       with:
         working-directory: ${{ inputs.WORKING_DIRECTORY }}
         pipelines-directory: ${{ github.workspace }}/mobile-android-pipelines
+        android: ${{ inputs.PROJECT_TYPE == 'android' }}
 
     # TODO: monorepo support
     - name: Increment the release version using Conventional Commits

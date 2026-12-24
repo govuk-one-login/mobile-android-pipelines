@@ -2,6 +2,12 @@ name: 'Lint'
 description: 'Lint files'
 
 inputs:
+  android-lint:
+    description: |
+      Set to true for Android projects and false for pure Kotlin
+      projects
+    required: false
+    default: true
   working-directory:
     description: 'The working directory for steps in this action'
     required: false
@@ -10,22 +16,23 @@ inputs:
 runs:
   using: "composite"
   steps:
-    - name: Lint
-      run: |
-        echo "::group::Lint documentation with vale"
-        ./gradlew vale
-        echo "::endgroup::"
+    - name: Lint documentation with vale
+      run: ./gradlew vale
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
 
-        echo "::group::Lint Kotlin with ktlint"
-        ./gradlew ktlintCheck
-        echo "::endgroup::"
+    - name: Lint Kotlin with ktlint
+      run: ./gradlew ktlintCheck
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
 
-        echo "::group::Lint Kotlin with detekt"
-        ./gradlew detekt
-        echo "::endgroup::"
+    - name: Lint Kotlin with detekt
+      run: ./gradlew detekt
+      shell: bash
+      working-directory: ${{ inputs.working-directory }}
 
-        echo "::group::Lint Android"
-        ./gradlew lint
-        echo "::endgroup::"
+    - name: Lint Android
+      if: inputs.android-lint == true
+      run: ./gradlew lint
       shell: bash
       working-directory: ${{ inputs.working-directory }}
