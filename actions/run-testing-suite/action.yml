@@ -10,13 +10,24 @@ inputs:
   GITHUB_TOKEN:
     description: 'Github token'
     required: false
+  pipelines-directory:
+    description: 'Pipelines directory'
+    required: false
+    default: './mobile-android-pipelines'
+  working-directory:
+    description: 'The working directory for steps in this action'
+    required: false
+    default: '.'
 
 runs:
   using: "composite"
   steps:
     - name: Run instrumentation tests
-      run: ./mobile-android-pipelines/scripts/runInstrumentationTests.sh
+      run: ${PIPELINES_DIRECTORY}/scripts/runInstrumentationTests.sh
+      env:
+        PIPELINES_DIRECTORY: ${{ inputs.pipelines-directory }}
       shell: bash
+      working-directory: ${{ inputs.working-directory }}
 
     - name: Run screenshot tests
       if: ${{ inputs.SCREENSHOT_TEST_COMMAND != '' }}
@@ -26,7 +37,11 @@ runs:
         -Pgpr.user=${{ inputs.GITHUB_ACTOR }} \
         -Pgpr.token=${{ inputs.GITHUB_TOKEN }}
       shell: bash
+      working-directory: ${{ inputs.working-directory }}
 
     - name: Run unit tests
-      run: ./mobile-android-pipelines/scripts/runUnitTests.sh
+      run: ${PIPELINES_DIRECTORY}/scripts/runUnitTests.sh
+      env:
+        PIPELINES_DIRECTORY: ${{ inputs.pipelines-directory }}
       shell: bash
+      working-directory: ${{ inputs.working-directory }}

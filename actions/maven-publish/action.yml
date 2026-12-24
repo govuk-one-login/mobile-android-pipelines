@@ -11,6 +11,10 @@ inputs:
   VERSION_NAME:
     description: 'The version name for the build'
     required: true
+  working-directory:
+    description: 'The working directory for steps in this action'
+    required: false
+    default: '.'
 
 runs:
   using: "composite"
@@ -21,6 +25,7 @@ runs:
         ./gradlew publish \
           -PversionName="$VERSION_NAME"
       shell: bash
+      working-directory: ${{ inputs.working-directory }}
       env:
         GITHUB_TOKEN: ${{ inputs.GITHUB_TOKEN }}
         GITHUB_ACTOR: ${{ inputs.GITHUB_ACTOR }}

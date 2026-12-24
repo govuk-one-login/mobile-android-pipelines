@@ -1,6 +1,12 @@
 name: 'Lint'
 description: 'Lint files'
 
+inputs:
+  working-directory:
+    description: 'The working directory for steps in this action'
+    required: false
+    default: '.'
+
 runs:
   using: "composite"
   steps:
@@ -22,3 +28,4 @@ runs:
         ./gradlew lint
         echo "::endgroup::"
       shell: bash
+      working-directory: ${{ inputs.working-directory }}

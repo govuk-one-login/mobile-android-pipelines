@@ -21,6 +21,10 @@ inputs:
     description: 'Accept Android SDK licences. This may be needed if you need to use Google ATDs.'
     required: false
     default: 'false'
+  WORKING_DIRECTORY:
+    description: 'The working directory of the project'
+    required: false
+    default: '.'
 
 runs:
   using: "composite"
@@ -34,6 +38,9 @@ runs:
 
     - name: Clean workspace
       uses: ./mobile-android-pipelines/actions/clean-workspace
+      with:
+        working-directory: ${{ inputs.WORKING_DIRECTORY }}
+        pipelines-directory: ${{ github.workspace }}/mobile-android-pipelines
 
     - name: Setup GitHub Runner workflow
       uses: ./mobile-android-pipelines/actions/setup-runner
@@ -42,18 +49,25 @@ runs:
         gradle-cache-disabled: ${{ inputs.GRADLE_CACHE_DISABLED }}
         install-vale: true
       
+    # TODO: monorepo support
     - name: Verify Conventional commit standards against latest git tag
       uses: ./mobile-android-pipelines/actions/verify-conventional-commit
       
     - name: Lint script files
       uses: ./mobile-android-pipelines/actions/lint
+      with:
+        working-directory: ${{ inputs.WORKING_DIRECTORY }}
 
     - name: Clean up runner before running checks
       uses: ./mobile-android-pipelines/actions/clean-runner-fast
     
     - name: Run gradle testing suite
       uses: ./mobile-android-pipelines/actions/run-testing-suite
+      with:
+        working-directory: ${{ inputs.WORKING_DIRECTORY }}
+        pipelines-directory: ${{ github.workspace }}/mobile-android-pipelines
 
+    # TODO: monorepo support
     - name: Increment the release version using Conventional Commits
       id: versioning
       if: ${{ github.event_name != 'pull_request' }}
@@ -64,10 +78,15 @@ runs:
       with:
         sonar-token: ${{ inputs.SONAR_TOKEN }}
         version-name: ${{ steps.versioning.outputs.new_version }}
+        working-directory: ${{ inputs.WORKING_DIRECTORY }}
+        pipelines-directory: ${{ github.workspace }}/mobile-android-pipelines
         
     - name: Bundle reports folder
       uses: ./mobile-android-pipelines/actions/bundle-reports
+      with:
+        working-directory: ${{ inputs.WORKING_DIRECTORY }}
       
+    # TODO: monorepo support
     - name: Publish release tags
       if: ${{ github.event_name != 'pull_request'
         && steps.versioning.outputs.current_version != steps.versioning.outputs.new_version }}
@@ -78,6 +97,8 @@ runs:
       uses: ./mobile-android-pipelines/actions/maven-publish-local
       with:
         version-name: ${{ steps.versioning.outputs.new_version }}
+        working-directory: ${{ inputs.WORKING_DIRECTORY }}
+        pipelines-directory: ${{ github.workspace }}/mobile-android-pipelines
 
     - name: Publish package
       if: ${{ github.event_name != 'pull_request'
@@ -87,7 +108,9 @@ runs:
         GITHUB_TOKEN: ${{ inputs.GITHUB_TOKEN }}
         GITHUB_ACTOR: ${{ github.actor }}
         VERSION_NAME: ${{ steps.versioning.outputs.new_version }}
+        working-directory: ${{ inputs.WORKING_DIRECTORY }}
 
+    # TODO: monorepo support
     - name: Generate Changelog
       id: changelog
       uses: ./mobile-android-pipelines/actions/generate-and-upload-changelog
@@ -96,6 +119,7 @@ runs:
         new-version: ${{ steps.versioning.outputs.new_version }}
         version-prefix: ${{ inputs.VERSION_PREFIX }}
 
+    # TODO: monorepo support
     - name: Publish GitHub Release
       if: ${{ github.event_name != 'pull_request'
         && steps.versioning.outputs.current_version != steps.versioning.outputs.new_version }}
@@ -107,3 +131,6 @@ runs:
 
     - name: Clean workspace
       uses: ./mobile-android-pipelines/actions/clean-workspace
+      with:
+        working-directory: ${{ inputs.WORKING_DIRECTORY }}
+        pipelines-directory: ${{ github.workspace }}/mobile-android-pipelines
