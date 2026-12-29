@@ -19,4 +19,7 @@ project.tasks.withType<Test> {
     decorateTestTasksWithJacoco().also {
         project.debugLog("Applied jacoco properties to Test tasks")
     }
+    // Gradle 9+ don't fail a module that has test sources (fakes, fixtures, helpers)
+    // but no actual tests.
+    failOnNoDiscoveredTests = false
 }
